@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bryan Riquelme — Full Stack Developer</title>
+  <meta name="description" content="Portafolio de Victor Bryan Riquelme Cabrera, Analista Programador Full Stack. Python, Django, PHP, Laravel." />
+  <link rel="icon" href="assets/favi-icon.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- 3D BACKGROUND CANVAS -->
+  <canvas id="bg3d"></canvas>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark">VR</span>
+      <span class="logo-text">Victor Bryan Riquelme Cabrera<em>— Full Stack</em></span>
+    </a>
+
+    <nav id="nav">
+      <a href="#inicio" class="nav-link active"><span>01</span> Inicio</a>
+      <a href="#sobre-mi" class="nav-link"><span>02</span> Sobre mí</a>
+      <a href="#skills" class="nav-link"><span>03</span> Skills</a>
+      <a href="#proyectos" class="nav-link"><span>04</span> Proyectos</a>
+      <a href="#contacto" class="nav-link"><span>05</span> Contacto</a>
+    </nav>
+
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#inicio"><span>01</span> Inicio</a>
+    <a href="#sobre-mi"><span>02</span> Sobre mí</a>
+    <a href="#skills"><span>03</span> Skills</a>
+    <a href="#proyectos"><span>04</span> Proyectos</a>
+    <a href="#contacto"><span>05</span> Contacto</a>
+  </div>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <div class="hero-meta reveal">
+          <span class="dot-pulse"></span>
+          <span>Disponible para proyectos</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Analista</span></span>
+          <span class="line"><span class="word">Programador</span></span>
+          <span class="line"><span class="word word-italic">Full Stack</span></span>
+        </h1>
+
+        <p class="hero-desc reveal">
+          Soy <strong>Bryan Riquelme</strong>, titulado en INACAP Chillán.
+          Construyo aplicaciones web modernas con <em>Python / Django</em>,
+          <em>PHP / Laravel</em> y bases de datos relacionales.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#proyectos" class="btn btn-primary">
+            <span>Ver proyectos</span>
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="assets/Bryan-Riquelme-CV.pdf" download class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Descargar CV</span>
+          </a>
+        </div>
+
+        <div class="hero-footer reveal">
+          <div class="hero-stat">
+            <span class="num" data-count="3">0</span>
+            <span class="label">Proyectos<br>destacados</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num" data-count="10">0</span><span class="plus">+</span>
+            <span class="label">Tecnologías<br>manejadas</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num-text">INACAP</span>
+            <span class="label">Titulado<br>Analista Prog.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-marquee">
+          <div class="marquee-track">
+            <span>Python</span><span>•</span>
+            <span>Django</span><span>•</span>
+            <span>PHP</span><span>•</span>
+            <span>Laravel</span><span>•</span>
+            <span>JavaScript</span><span>•</span>
+            <span>React</span><span>•</span>
+            <span>PostgreSQL</span><span>•</span>
+            <span>MySQL</span><span>•</span>
+            <span>Git</span><span>•</span>
+            <span>Python</span><span>•</span>
+            <span>Django</span><span>•</span>
+            <span>PHP</span><span>•</span>
+            <span>Laravel</span><span>•</span>
+            <span>JavaScript</span><span>•</span>
+            <span>React</span><span>•</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="hero-card-header">
+            <span class="hero-card-dot"></span>
+            <span class="hero-card-dot"></span>
+            <span class="hero-card-dot"></span>
+            <span class="hero-card-title">status.js</span>
+          </div>
+          <div class="hero-card-body">
+<pre><code><span class="c-k">const</span> <span class="c-v">bryan</span> = {
+  <span class="c-p">role</span>: <span class="c-s">"Full Stack Developer"</span>,
+  <span class="c-p">location</span>: <span class="c-s">"Chillán, CL"</span>,
+  <span class="c-p">stack</span>: [<span class="c-s">"Django"</span>, <span class="c-s">"Laravel"</span>],
+  <span class="c-p">learning</span>: <span class="c-n">"Ever"</span>,
+  <span class="c-p">available</span>: <span class="c-b">true</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-bar"><div class="scroll-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ========== SOBRE MÍ ========== -->
+    <section id="sobre-mi" class="about">
+      <div class="section-head">
+        <span class="section-num">02 /</span>
+        <span class="section-label">Sobre mí</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-col-text">
+          <h2 class="about-title reveal">
+            Construyo <em>soluciones</em> digitales funcionales,
+            mantenibles y centradas en el <em>usuario</em>.
+          </h2>
+
+          <div class="about-body reveal">
+            <p>
+              Analista Programador Full Stack titulado en <strong>INACAP Chillán</strong>,
+              con formación en desarrollo web frontend y backend, y manejo
+              de bases de datos relacionales.
+            </p>
+            <p>
+              Experiencia práctica con <strong>Python y Django</strong>, además
+              de adaptación a <strong>PHP y Laravel</strong> en contexto laboral real.
+            </p>
+            <p>
+              Me mueve el aprendizaje continuo, el trabajo en equipo
+              y el desarrollo de soluciones que aporten valor real.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-col-side">
+          <div class="about-tag reveal">
+            <span>Experiencia actual</span>
+            <h3>Analista Programador Full Stack</h3>
+            <p>Empresa TI — Chillán, Chile</p>
+            <ul>
+              <li>Desarrollo con PHP y Laravel bajo arquitectura MVC</li>
+              <li>Bases de datos relacionales con SQL y Eloquent ORM</li>
+              <li>Refactorización y mejora continua del código</li>
+              <li>Trabajo colaborativo con Git</li>
+            </ul>
+          </div>
+
+          <div class="about-tag reveal">
+            <span>Formación</span>
+            <h3>Analista Programador</h3>
+            <p>INACAP — Sede Chillán · Titulado</p>
+            <ul>
+              <li>Práctica profesional convalidada con proyectos reales</li>
+              <li>Proyectos con Django, React, PostgreSQL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="skills">
+      <div class="section-head">
+        <span class="section-num">03 /</span>
+        <span class="section-label">Stack técnico</span>
+      </div>
+
+      <h2 class="skills-heading reveal">
+        Herramientas con las que <em>construyo</em>.
+      </h2>
+
+      <div class="skills-list">
+
+        <div class="skill-row reveal">
+          <div class="skill-row-label">
+            <span class="skill-index">/01</span>
+            <h3>Backend</h3>
+          </div>
+          <div class="skill-row-tags">
+            <span class="chip">Python</span>
+            <span class="chip">Django</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Laravel</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="skill-row reveal">
+          <div class="skill-row-label">
+            <span class="skill-index">/02</span>
+            <h3>Frontend</h3>
+          </div>
+          <div class="skill-row-tags">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">React<em>(básico)</em></span>
+          </div>
+        </div>
+
+        <div class="skill-row reveal">
+          <div class="skill-row-label">
+            <span class="skill-index">/03</span>
+            <h3>Herramientas</h3>
+          </div>
+          <div class="skill-row-tags">
+            <span class="chip">Git</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-row reveal">
+          <div class="skill-row-label">
+            <span class="skill-index">/04</span>
+            <h3>Soft skills</h3>
+          </div>
+          <div class="skill-row-tags">
+            <span class="chip">Autodidacta</span>
+            <span class="chip">Resolución de problemas</span>
+            <span class="chip">Trabajo en equipo</span>
+            <span class="chip">Compromiso</span>
+            <span class="chip">Adaptación</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+   <div class="projects-list">
+
+  <!-- PROYECTO 01: Banda Burnout — GitHub + Web en vivo -->
+  <section id="proyectos" class="projects">
+      <div class="section-head">
+        <span class="section-num">04 /</span>
+        <span class="section-label">Proyectos</span>
+      </div>
+    <div class="project-row reveal">
+      <div class="project-meta">
+        <span class="project-num">01</span>
+        <span class="project-year">2023</span>
+      </div>
+      <div class="project-main">
+        <h3>Sitio Web Banda Musical <em>— Burnout</em></h3>
+        <p>Página informativa con diseño responsivo, secciones multimedia y estructura orientada a la experiencia de usuario.</p>
+      </div>
+      <div class="project-stack">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+      </div>
+      <div class="project-arrow">
+        <a href="https://github.com/BryanRiquelmeC/Banda-Burnout" target="_blank" rel="noopener" class="proj-icon" title="Ver código en GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56v-2.16c-3.34.71-4.04-1.59-4.04-1.59-.55-1.36-1.34-1.73-1.34-1.73-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.21a11.5 11.5 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.65.24 2.87.12 3.17.77.83 1.24 1.88 1.24 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22v3.29c0 .31.22.68.83.56C20.57 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+        </a>
+        <a href="https://burnoutchile.com/" target="_blank" rel="noopener" class="proj-icon" title="Ver sitio en vivo">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- PROYECTO 02: Fichas Jumbo — Solo GitHub -->
+    <a href="https://github.com/BryanRiquelmeC/Fichas-Panader-a" target="_blank" rel="noopener" class="project-row reveal">
+      <div class="project-meta">
+        <span class="project-num">02</span>
+        <span class="project-year">2024</span>
+      </div>
+      <div class="project-main">
+        <h3>Fichas Técnicas Digitalizadas <em>— Jumbo</em></h3>
+        <p>Aplicación web para digitalizar y gestionar fichas técnicas de panadería. CRUD, autenticación, buscador, filtros y cálculo de recetas.</p>
+      </div>
+      <div class="project-stack">
+        <span>Django</span><span>Python</span><span>PostgreSQL</span>
+      </div>
+      <div class="project-arrow">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56v-2.16c-3.34.71-4.04-1.59-4.04-1.59-.55-1.36-1.34-1.73-1.34-1.73-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.21a11.5 11.5 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.65.24 2.87.12 3.17.77.83 1.24 1.88 1.24 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22v3.29c0 .31.22.68.83.56C20.57 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+      </div>
+    </a>
+
+    <!-- PROYECTO 03: Hospital — Solo GitHub -->
+    <a href="https://github.com/DaniielVJ/sio_hospital/tree/main" target="_blank" rel="noopener" class="project-row reveal">
+      <div class="project-meta">
+        <span class="project-num">03</span>
+        <span class="project-year">2023</span>
+      </div>
+      <div class="project-main">
+        <h3>Hospital Herminda Martín <em>— Sistema clínico</em></h3>
+        <p>Prototipo de digitalización de partos y neonatos con trazabilidad clínica, historial y reportes completos.</p>
+      </div>
+      <div class="project-stack">
+        <span>React</span><span>Django</span><span>PostgreSQL</span>
+      </div>
+      <div class="project-arrow">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56v-2.16c-3.34.71-4.04-1.59-4.04-1.59-.55-1.36-1.34-1.73-1.34-1.73-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.21a11.5 11.5 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.65.24 2.87.12 3.17.77.83 1.24 1.88 1.24 3.17 0 4.53-2.81 5.53-5.49 5.82.43.37.81 1.1.81 2.22v3.29c0 .31.22.68.83.56C20.57 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+      </div>
+    </a>
+
+  </div>
+<section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="contact">
+      <div class="section-head">
+        <span class="section-num">05 /</span>
+        <span class="section-label">Contacto</span>
+      </div>
+
+      <h2 class="contact-heading reveal">
+        ¿Tienes una idea? <br>
+        <em>Hablemos.</em>
+      </h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-links reveal">
+          <a href="mailto:vb.riquelmec@gmail.com" class="contact-link">
+            <span class="k">Email</span>
+            <span class="v">vb.riquelmec@gmail.com</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="https://github.com/BryanRiquelmeC" target="_blank" rel="noopener" class="contact-link">
+            <span class="k">GitHub</span>
+            <span class="v">@BryanRiquelmeC</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="https://wa.me/56965241894" target="_blank" rel="noopener" class="contact-link">
+            <span class="k">WhatsApp</span>
+            <span class="v">+56 9 6524 1894</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <input type="text" id="fName" required />
+            <label for="fName">Tu nombre</label>
+            <div class="line"></div>
+          </div>
+          <div class="field">
+            <input type="email" id="fMail" required />
+            <label for="fMail">Tu correo</label>
+            <div class="line"></div>
+          </div>
+          <div class="field">
+            <textarea id="fMsg" rows="4" required></textarea>
+            <label for="fMsg">Tu mensaje</label>
+            <div class="line"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Enviar mensaje</span>
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-top">
+      <!-- <div class="footer-bignum">Bryan<br>Riquelme</div> -->
+      <div class="footer-right">
+        <p>Chillán, Chile</p>
+        <p class="local-time"><span id="localTime">--:--</span> hora local</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 · Victor Bryan Riquelme Cabrera</span>
+      <span>Diseñado y desarrollado con HTML · CSS · JS</span>
+    </div>
+  </footer>
+
+  <!-- Three.js para el fondo 3D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/bg3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
