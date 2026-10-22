@@ -212,3 +212,80 @@ setInterval(updateTime, 1000);
 updateProgress();
 updateHeader();
 updateActiveNav();
+
+/* ── MODAL GALERÍA DE PROYECTOS ── */
+const modal       = document.getElementById('modalGallery');
+const modalImage  = document.getElementById('modalImage');
+const modalTitle  = document.getElementById('modalTitle');
+const modalDots   = document.getElementById('modalDots');
+const modalClose  = document.getElementById('modalClose');
+const modalPrev   = document.getElementById('modalPrev');
+const modalNext   = document.getElementById('modalNext');
+const modalBackdrop = document.getElementById('modalBackdrop');
+
+let galleryImages = [];
+let currentIndex = 0;
+
+function openGallery(images, title) {
+  galleryImages = images;
+  currentIndex = 0;
+  modalTitle.textContent = title;
+  renderDots();
+  showImage(0);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGallery() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showImage(i) {
+  currentIndex = (i + galleryImages.length) % galleryImages.length;
+  modalImage.src = galleryImages[currentIndex];
+  document.querySelectorAll('.modal-dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx === currentIndex);
+  });
+  // Oculta flechas si solo hay 1 imagen
+  const hasMultiple = galleryImages.length > 1;
+  modalPrev.style.display = hasMultiple ? 'flex' : 'none';
+  modalNext.style.display = hasMultiple ? 'flex' : 'none';
+}
+
+function renderDots() {
+  modalDots.innerHTML = '';
+  if (galleryImages.length <= 1) return;
+  galleryImages.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'modal-dot';
+    dot.addEventListener('click', () => showImage(i));
+    modalDots.appendChild(dot);
+  });
+}
+
+// Click en cada proyecto abre su galería
+document.querySelectorAll('.project-row').forEach(row => {
+  row.addEventListener('click', (e) => {
+    // Si hizo click en un ícono (GitHub/web), no abrir modal
+    if (e.target.closest('.proj-icon') || e.target.closest('a')) return;
+    const imgs = row.dataset.images;
+    const title = row.dataset.title || '';
+    if (imgs) {
+      openGallery(imgs.split(','), title);
+    }
+  });
+});
+
+modalClose.addEventListener('click', closeGallery);
+modalBackdrop.addEventListener('click', closeGallery);
+modalPrev.addEventListener('click', () => showImage(currentIndex - 1));
+modalNext.addEventListener('click', () => showImage(currentIndex + 1));
+
+// Teclado: ESC cierra, flechas navegan
+document.addEventListener('keydown', (e) => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeGallery();
+  if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+  if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+});
