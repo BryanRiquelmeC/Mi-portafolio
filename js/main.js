@@ -214,22 +214,41 @@ updateHeader();
 updateActiveNav();
 
 /* ── MODAL GALERÍA DE PROYECTOS ── */
-const modal       = document.getElementById('modalGallery');
-const modalImage  = document.getElementById('modalImage');
-const modalTitle  = document.getElementById('modalTitle');
-const modalDots   = document.getElementById('modalDots');
-const modalClose  = document.getElementById('modalClose');
-const modalPrev   = document.getElementById('modalPrev');
-const modalNext   = document.getElementById('modalNext');
+const modal         = document.getElementById('modalGallery');
+const modalImage    = document.getElementById('modalImage');
+const modalTitle    = document.getElementById('modalTitle');
+const modalDots     = document.getElementById('modalDots');
+const modalClose    = document.getElementById('modalClose');
+const modalPrev     = document.getElementById('modalPrev');
+const modalNext     = document.getElementById('modalNext');
 const modalBackdrop = document.getElementById('modalBackdrop');
 
 let galleryImages = [];
 let currentIndex = 0;
 
+/* Precarga: guarda cada imagen descargada para no bajarla dos veces */
+const precargadas = new Map(); // src → Promise (lista para mostrar)
+
+function precargar(src, prioridad = 'low') {
+  if (precargadas.has(src)) return precargadas.get(src);
+  const img = new Image();
+  img.fetchPriority = prioridad;      // 'high' para la que se va a ver ya
+  img.decoding = 'async';
+  img.src = src;
+  const lista = img.decode().catch(() => {}); // lista para pintar sin parpadeo
+  precargadas.set(src, lista);
+  return lista;
+}
+
+function precargarTodas(images) {
+  images.forEach((src, i) => precargar(src, i === 0 ? 'high' : 'low'));
+}
+
 function openGallery(images, title) {
   galleryImages = images;
   currentIndex = 0;
   modalTitle.textContent = title;
+  precargarTodas(images);             // descarga todas en segundo plano
   renderDots();
   showImage(0);
   modal.classList.add('open');
@@ -241,9 +260,27 @@ function closeGallery() {
   document.body.style.overflow = '';
 }
 
+let cambioPendiente = 0;
+
 function showImage(i) {
   currentIndex = (i + galleryImages.length) % galleryImages.length;
-  modalImage.src = galleryImages[currentIndex];
+  const src = galleryImages[currentIndex];
+  const turno = ++cambioPendiente;
+
+  // Mientras carga, se atenúa la imagen actual (no queda en blanco)
+  modalImage.style.transition = 'opacity .2s';
+  modalImage.style.opacity = '0.4';
+
+  precargar(src, 'high').then(() => {
+    if (turno !== cambioPendiente) return; // el usuario ya pasó a otra
+    modalImage.src = src;
+    modalImage.style.opacity = '1';
+  });
+
+  // Deja lista también la siguiente y la anterior
+  precargar(galleryImages[(currentIndex + 1) % galleryImages.length]);
+  precargar(galleryImages[(currentIndex - 1 + galleryImages.length) % galleryImages.length]);
+
   document.querySelectorAll('.modal-dot').forEach((d, idx) => {
     d.classList.toggle('active', idx === currentIndex);
   });
@@ -264,16 +301,19 @@ function renderDots() {
   });
 }
 
-// Click en cada proyecto abre su galería
 document.querySelectorAll('.project-row').forEach(row => {
+  const imgs = row.dataset.images ? row.dataset.images.split(',') : [];
+
+  // Al acercarse (mouse o dedo) ya empieza a descargar sus imágenes
+  const anticipar = () => imgs.forEach(src => precargar(src));
+  row.addEventListener('mouseenter', anticipar, { once: true });
+  row.addEventListener('touchstart', anticipar, { once: true, passive: true });
+
+  // Click en cada proyecto abre su galería
   row.addEventListener('click', (e) => {
     // Si hizo click en un ícono (GitHub/web), no abrir modal
     if (e.target.closest('.proj-icon') || e.target.closest('a')) return;
-    const imgs = row.dataset.images;
-    const title = row.dataset.title || '';
-    if (imgs) {
-      openGallery(imgs.split(','), title);
-    }
+    if (imgs.length) openGallery(imgs, row.dataset.title || '');
   });
 });
 
